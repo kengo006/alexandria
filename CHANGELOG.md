@@ -2,6 +2,15 @@
 
 The skeleton is extracted from a live production system; each release is a **curated snapshot**, not a mirror. Releases are named after the upstream snapshot they carry — the system was already in its third generation when first published, hence the repo's first release was tagged v0.1 and later releases adopt the upstream `v3.x` numbering. v4.0 is the first major step taken here: the role design itself changed, not only its rules.
 
+## v4.4 — 2026-11-30 · Three rules from the text layer, one from search
+
+Rules that upstream added after v4.3, where they generalize beyond its own library.
+
+- **Look-alike letters** (`roles/librarian.md` §8): a Greek or Cyrillic letter that looks Latin inside a Latin word is not part of what the page prints, so it is replaced with the letter the reader sees, after checking the image. The misprint rule protects only what the reader can see.
+- **A file repaired after its batch closed** re-passes the gates like any other repaired file, and a fingerprint recorded when its checks pass is what makes a skipped re-check visible (`roles/librarian.md` §8).
+- **The search index is updated after repairs too**, not only on ingestion (`optional-integrations.md` §2, `roles/librarian.md` §8).
+- **Query in the language of the sources** (`shared/search-patterns.md` 0-bis, `roles/searcher.md` D): upstream, translating a claim into a full English sentence raised the share whose cited passage reached the top 10 from 38% to 62% (213 claims, small multilingual model). The same advice is in `alexandria-semantic-recall` v0.6.
+
 ## v4.3.2 — 2026-11-05 · Output that survives a pipe on Windows
 
 On Windows, when a script's output goes to a file or a pipe (the way an agent runs a tool), Python writes in the system code page: cp1252 on an English system, cp950 on a Traditional Chinese one. Neither has the marks these scripts print. Measured with the output redirected under each code page, `dead_link_scan.py`, `crossref_lookup.py` and `retraction_check.py` stopped with `UnicodeEncodeError` under both, and `vault_verify.py` under cp1252 as soon as it printed a starred note's path. Measured on v4.3.1; `dead_link_scan.py` failed the same way in v4.3. The review of v4.3.1 found it. Seven tools already wrote UTF-8.

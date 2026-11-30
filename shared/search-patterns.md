@@ -14,6 +14,7 @@
 
 Grep is literal; for **paraphrase and cross-lingual recall** use semantic search over the text layer.
 - 2–3 phrasings per concept (wording-sensitive: one phrasing can miss entirely — try plain-language *and* term-of-art versions).
+- **Query in the language of the sources when you can.** Cross-lingual recall works, but less well than recall within one language. Upstream, with a small multilingual model, 213 claims written in another language were each paired with the English passage they cite; the passage reached the top 10 for 38% of the claims as written, and for 62% when each was translated into a full English sentence using the terms and names the source would use. Translate first; keep the original wording as a second try.
 - Low scores plus topic drift = out-of-scope signal → fall back to grep.
 - The index is built offline: new sources hit grep immediately but appear in semantic recall only after the index updates — **a semantic zero never proves absence; always follow with a corpus grep.**
 - Fragments are pointers; steps 2–3 above still apply.

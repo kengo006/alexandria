@@ -33,7 +33,7 @@
 - **A. Keyword search with synonym expansion.** Before grepping, expand each core concept into 3–5 variants (translations, broader/narrower terms, school-specific vocabulary). A source that no variant hits never enters your candidate pool — expansion is where recall is won or lost.
 - **B. MOC navigation.** Read the Map of Content for the relevant branch of the taxonomy first: it tells you what the vault holds on this topic and where.
 - **C. Author and concept-family tracking.** Follow an author's works across folders; related concepts cluster in families that cross the taxonomy.
-- **D. Semantic recall** *(optional integration; skip if absent).* Issue 2–3 phrasings per concept (semantic search is wording-sensitive — try a plain-language version and a term-of-art version). Fragments returned are pointers: follow `file + page` back to the PDF. If the integration is not loaded, grep covers the ground — never stall on a missing tool.
+- **D. Semantic recall** *(optional integration; skip if absent).* Issue 2–3 phrasings per concept (semantic search is wording-sensitive — try a plain-language version and a term-of-art version), at least one of them in the language of the sources (`shared/search-patterns.md` 0-bis). Fragments returned are pointers: follow `file + page` back to the PDF. If the integration is not loaded, grep covers the ground — never stall on a missing tool.
 
 **Step 3 — Evaluate candidates through notes (without taking quotes from them).** Read the candidates' literature notes to judge relevance and find *which chapter or section* to read in the source. Notes tell you where to look; they do not supply text.
 
